@@ -1,0 +1,23 @@
+:root { color-scheme: light; }
+body { margin: 0; background: #f4f5f9; color: #1f2430; font-family: system-ui, sans-serif; }
+.app { max-width: 900px; margin: 0 auto; padding: 16px; }
+header { display: flex; justify-content: space-between; align-items: center; }
+h1 { margin: 8px 0; }
+h2 { margin-top: 0; font-size: 18px; }
+.card { background: #fff; border-radius: 10px; padding: 16px; margin: 14px 0; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 10px 0; }
+input, select { padding: 8px 10px; border: 1px solid #c9ccd6; border-radius: 6px; font-size: 14px; }
+button { padding: 8px 14px; border: 0; border-radius: 6px; background: #3b5bdb; color: #fff; cursor: pointer; font-size: 14px; }
+button.ghost { background: transparent; color: #3b5bdb; }
+button.danger { background: #e03131; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 8px; border-bottom: 1px solid #eceef4; }
+.chip { background: #eceef4; color: #444; margin-right: 6px; padding: 5px 10px; }
+.chip.active.PRESENT { background: #2f9e44; color: #fff; }
+.chip.active.LATE { background: #f08c00; color: #fff; }
+.chip.active.ABSENT { background: #e03131; color: #fff; }
+.badge { background: #ffe3e3; color: #c92a2a; border-radius: 12px; padding: 2px 10px; font-size: 13px; }
+.muted { color: #6b7280; font-size: 14px; }
+.error { color: #c92a2a; background: #fff0f0; padding: 8px 12px; border-radius: 6px; }
+.login-wrap { min-height: 100vh; display: grid; place-items: center; }
+.login { width: 320px; display: flex; flex-direction: column; gap: 10px; }
