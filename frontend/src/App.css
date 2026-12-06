@@ -21,3 +21,4 @@ th, td { text-align: left; padding: 8px; border-bottom: 1px solid #eceef4; }
 .error { color: #c92a2a; background: #fff0f0; padding: 8px 12px; border-radius: 6px; }
 .login-wrap { min-height: 100vh; display: grid; place-items: center; }
 .login { width: 320px; display: flex; flex-direction: column; gap: 10px; }
+button:disabled { opacity: .6; cursor: wait; }

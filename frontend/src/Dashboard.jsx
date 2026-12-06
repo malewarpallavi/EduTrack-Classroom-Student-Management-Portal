@@ -13,12 +13,20 @@ export default function Dashboard({ user, onLogout }) {
   const [date, setDate] = useState(today());
   const [marks, setMarks] = useState({});
   const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
   const [newBatch, setNewBatch] = useState({ name: "", trainer: "", schedule: "", durationWeeks: 12 });
   const [newStudent, setNewStudent] = useState({ name: "", contact: "" });
 
   async function run(fn) {
     setError("");
-    try { await fn(); } catch (e) { setError(e.message); }
+    setBusy(true);
+    try {
+      await fn();
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setBusy(false);
+    }
   }
 
   async function loadBatches(selectId) {
@@ -44,7 +52,10 @@ export default function Dashboard({ user, onLogout }) {
   }
 
   useEffect(() => { run(loadBatches); }, []);
-  useEffect(() => { if (batchId) run(loadBatchData); else { setStudents([]); setSummary([]); } }, [batchId]);
+  useEffect(() => {
+    if (batchId) run(loadBatchData);
+    else { setStudents([]); setSummary([]); }
+  }, [batchId]);
   useEffect(() => { if (batchId) run(loadMarks); }, [batchId, date]);
 
   function mark(studentId, status) {
@@ -101,6 +112,9 @@ export default function Dashboard({ user, onLogout }) {
         </div>
       </header>
 
+      {busy && (
+        <p className="muted">Working… the free server can take up to a minute to wake up.</p>
+      )}
       {error && <p className="error">{error}</p>}
 
       <section className="card">
@@ -112,7 +126,9 @@ export default function Dashboard({ user, onLogout }) {
               <option key={b.id} value={b.id}>{b.name} — {b.trainer}</option>
             ))}
           </select>
-          {isAdmin && batchId && <button className="danger" onClick={removeBatch}>Delete batch</button>}
+          {isAdmin && batchId && (
+            <button className="danger" onClick={removeBatch} disabled={busy}>Delete batch</button>
+          )}
         </div>
         {isAdmin && (
           <div className="row">
@@ -120,7 +136,7 @@ export default function Dashboard({ user, onLogout }) {
             <input placeholder="Trainer" value={newBatch.trainer} onChange={(e) => setNewBatch({ ...newBatch, trainer: e.target.value })} />
             <input placeholder="Schedule" value={newBatch.schedule} onChange={(e) => setNewBatch({ ...newBatch, schedule: e.target.value })} />
             <input type="number" min="1" style={{ width: 90 }} value={newBatch.durationWeeks} onChange={(e) => setNewBatch({ ...newBatch, durationWeeks: e.target.value })} />
-            <button onClick={addBatch}>Add batch</button>
+            <button onClick={addBatch} disabled={busy}>Add batch</button>
           </div>
         )}
       </section>
@@ -140,21 +156,27 @@ export default function Dashboard({ user, onLogout }) {
                     <td>{s.name}</td>
                     <td>
                       {STATUSES.map((st) => (
-                        <button key={st} className={marks[s.id] === st ? `chip active ${st}` : "chip"} onClick={() => mark(s.id, st)}>
+                        <button
+                          key={st}
+                          className={marks[s.id] === st ? `chip active ${st}` : "chip"}
+                          onClick={() => mark(s.id, st)}
+                        >
                           {st}
                         </button>
                       ))}
                     </td>
                   </tr>
                 ))}
-                {students.length === 0 && <tr><td colSpan="2" className="muted">No students in this batch</td></tr>}
+                {students.length === 0 && (
+                  <tr><td colSpan="2" className="muted">No students in this batch</td></tr>
+                )}
               </tbody>
             </table>
             {isAdmin && (
               <div className="row">
                 <input placeholder="Student name" value={newStudent.name} onChange={(e) => setNewStudent({ ...newStudent, name: e.target.value })} />
                 <input placeholder="Contact" value={newStudent.contact} onChange={(e) => setNewStudent({ ...newStudent, contact: e.target.value })} />
-                <button onClick={addStudent}>Add student</button>
+                <button onClick={addStudent} disabled={busy}>Add student</button>
               </div>
             )}
           </section>
